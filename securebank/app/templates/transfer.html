@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Transfer Funds{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h3 class="text-navy mb-4">Transfer Funds</h3>
+
+            {% if note_html %}
+            <div class="alert alert-success">Transfer complete! Note: {{ note_html|safe }}</div>
+            <!-- VULN: XSS — note rendered unsanitized with |safe filter -->
+            {% endif %}
+
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <div class="mb-3">
+                    <label for="from_account" class="form-label">From Account</label>
+                    {{ form.from_account(class="form-select", id="from_account") }}
+                </div>
+                <div class="mb-3">
+                    <label for="to_account" class="form-label">To Account</label>
+                    {{ form.to_account(class="form-select", id="to_account") }}
+                </div>
+                <div class="mb-3">
+                    <label for="amount" class="form-label">Amount</label>
+                    {{ form.amount(class="form-control", id="amount", placeholder="0.00") }}
+                </div>
+                <div class="mb-3">
+                    <label for="note" class="form-label">Memo/Note</label>
+                    {{ form.note(class="form-control", id="note", rows="3") }}
+                </div>
+                <div class="d-grid">
+                    {{ form.submit(class="btn btn-primary") }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

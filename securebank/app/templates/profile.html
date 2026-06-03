@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="text-navy mb-4">Customer Profile</h3>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Full Name:</div>
+                <div class="col-sm-8">{{ user.full_name }}</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Email:</div>
+                <div class="col-sm-8">{{ user.email }}</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Phone:</div>
+                <div class="col-sm-8">{{ user.phone }}</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Address:</div>
+                <div class="col-sm-8">{{ user.address }}</div>
+            </div>
+            <div class="row mb-3">
+                <div class="col-sm-4 fw-bold">Member Since:</div>
+                <div class="col-sm-8">{{ user.member_since }}</div>
+            </div>
+            <div class="mt-4">
+                <button class="btn btn-secondary" disabled>Edit Profile</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

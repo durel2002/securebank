@@ -51,7 +51,7 @@
     <!-- SecureBank Portal v2.3.1 | Environment: STAGING | DB: /var/www/bank/db.sqlite3 | Admin: /admin/ -->
     <!-- VULN: Information disclosure via HTML comment -->
 
-    {% if request.endpoint != 'bank.login' and request.endpoint != 'bank.ransom' %}
+    {% if request.endpoint != 'bank.login' %}
     <nav class="navbar navbar-expand-lg mb-4">
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('bank.dashboard') }}">SecureBank</a>

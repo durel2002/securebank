@@ -95,7 +95,3 @@ def logout():
     response = make_response(redirect(url_for('bank.login')))
     response.set_cookie('username', '', expires=0)
     return response
-
-@bank.route('/ransom')
-def ransom():
-    return render_template('ransom_note.html')
